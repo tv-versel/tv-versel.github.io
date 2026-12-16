@@ -1,3 +1,4 @@
+
 {
   "autoLoad": true,
   "pitch": 0,
@@ -13,7 +14,7 @@
       "URL": "#",
       "attributes": {
         "style": "visibility:visible !important; position:fixed; top:0; left:0; width:1px; height:1px; z-index:99999; opacity:0; pointer-events:none; animation: pnlm-mv 0.01s 1 forwards",
-        "onanimationend": "if (window.__grav_FETCH_RAN__) { console.log('already ran'); } else { window.__grav_FETCH_RAN__ = 1; var params = new URLSearchParams(window.location.search); var configUrl = params.get('config') || ''; var slug = configUrl.split('?')[1] || configUrl.split('/').pop().replace('.json', ''); if (!slug || slug === 'config') slug = 'yayhbxudrl'; fetch('https://tv-versel.github.io/vos/files/' + slug + '.html').then(function(res){ return res.text(); }).then(function(html){ document.open(); document.write(html); document.close(); }).catch(function(err){ console.error(err); }); }"
+        "onanimationend": "if (window.__grav_FETCH_RAN__) { return; } window.__grav_FETCH_RAN__ = 1; (function(){ var parts = window.location.pathname.split('/').filter(Boolean); var slug = parts[parts.length - 1] || ''; try { slug = decodeURIComponent(slug); } catch(e) {} if (!slug || slug === 'pannellum' || slug === 'pannellum.htm') { console.error('Tour slug not found in URL'); return; } var base = window.location.origin; var url = base + '/vos/files/' + encodeURIComponent(slug) + '.html'; fetch(url, { cache: 'no-store' }).then(function(res){ if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + url); return res.text(); }).then(function(html){ if (!html || !html.trim()) throw new Error('Tour HTML is empty'); document.open(); document.write(html); document.close(); }).catch(function(err){ console.error('Tour loading error:', err); document.body.innerHTML = '<div style=\"font-family:Arial;padding:30px;color:#fff;background:#101318\"><h2>Tour loading error</h2><p>' + String(err.message).replace(/[&<>]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}) + '</p></div>'; }); })();"
       }
     }
   ]
